@@ -1,0 +1,8 @@
+[tools."github:upsun/cli-php-builds"]
+version = "8.5.13-1"
+version_prefix = "php-"
+bin = "php"
+
+[tasks.dev]
+description = "Start the PHP development server"
+run = "php -S 127.0.0.1:8000"

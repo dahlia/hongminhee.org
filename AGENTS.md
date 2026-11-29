@@ -45,16 +45,26 @@ There is no build step; files are served as-is.
 
 ### Local development server
 
+Install [mise](https://mise.jdx.dev/installing-mise.html), then run these
+commands from the repository root.
+
 ~~~~ bash
-php -S 127.0.0.1:8000
+mise trust
+mise install
+mise run dev
 ~~~~
 
-Test language negotiation via `/?lang=en`, `/?lang=ko`, `/?lang=ja`, etc.
+The project config uses a prebuilt PHP 8.5 CLI. See
+[Upsun's platform list](https://github.com/upsun/cli-php-builds#supported-platforms)
+for supported operating systems and architectures.
+
+Open `http://127.0.0.1:8000/` and test language negotiation via
+`/?lang=en`, `/?lang=ko`, and `/?lang=ja`.
 
 ### Lint PHP (run before every commit)
 
 ~~~~ bash
-php -l index.php && php -l seonbi/index.php
+mise exec -- php -l index.php && mise exec -- php -l seonbi/index.php
 ~~~~
 
 No other linters are configured.
