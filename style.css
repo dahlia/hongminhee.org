@@ -280,6 +280,33 @@ a[hreflang=ja]:after { content: ' 日本語'; }
   display: none;
 }
 
+#talks h3 {
+  font-size: 1.2em;
+  margin-bottom: 0.5em;
+}
+#talks ul {
+  margin-top: 0;
+}
+#talks li {
+  margin-bottom: 0.65em;
+}
+.talk-original-title {
+  color: #595959;
+  font-size: 0.85em;
+}
+@media (prefers-color-scheme: dark) {
+  .talk-original-title {
+    color: #b5b5b5;
+  }
+}
+.talk-details, .talk-links {
+  display: block;
+  font-size: smaller;
+}
+.talk-details time, .talk-links a {
+  white-space: nowrap;
+}
+
 .footnote {
   font-size: smaller;
 }

@@ -1,0 +1,96 @@
+    <?php
+    $talk_language = substr($LANG, 0, 2);
+    [$talk_paren_space, $talk_open_paren, $talk_close_paren] =
+      $LANG === 'ja' ? ['', '（', '）'] : [' ', '(', ')'];
+    $talk_date_format = match ($LANG) {
+      'en' => 'F j, Y',
+      'ja' => 'Y年n月j日',
+      'ko-Hang-KR' => 'Y년 n월 j일',
+      'ko-Kore' => 'Y年 n月 j日',
+    };
+    $talk_year_suffix = match ($LANG) {
+      'en' => '',
+      'ja', 'ko-Kore' => '年',
+      'ko-Hang-KR' => '년',
+    };
+    $talk_labels = [
+      'en' => [
+        'heading' => 'Talks', 'keynote' => 'Keynote',
+        'slides' => 'Slides', 'pdf' => 'PDF', 'video' => 'Video',
+        'session' => 'Event session',
+        'ko' => 'Korean', 'en' => 'English', 'ja' => 'Japanese',
+        'archive' => 'You can find more of my slides on %s.',
+      ],
+      'ja' => [
+        'heading' => '登壇', 'keynote' => '基調講演',
+        'slides' => 'スライド', 'pdf' => 'PDF', 'video' => '動画',
+        'session' => 'セッション情報',
+        'ko' => '韓国語', 'en' => '英語', 'ja' => '日本語',
+        'archive' => 'ほかの発表のスライドは%sでもご覧いただけます。',
+      ],
+      'ko-Hang-KR' => [
+        'heading' => '발표', 'keynote' => '기조연설',
+        'slides' => '슬라이드', 'pdf' => 'PDF', 'video' => '영상',
+        'session' => '행사 세션',
+        'ko' => '한국어', 'en' => '영어', 'ja' => '일본어',
+        'archive' => '다른 발표의 슬라이드는 %s에서도 볼 수 있습니다.',
+      ],
+      'ko-Kore' => [
+        'heading' => '發表', 'keynote' => '基調演說',
+        'slides' => '슬라이드', 'pdf' => 'PDF', 'video' => '映像',
+        'session' => '行事 세션',
+        'ko' => '韓國語', 'en' => '英語', 'ja' => '日本語',
+        'archive' => '다른 發表의 슬라이드는 %s에서도 볼 수 있습니다.',
+      ],
+    ][$LANG];
+    ?>
+    <section id="talks">
+      <h2><?php echo $talk_labels['heading'] ?></h2>
+      <?php foreach (require __DIR__ . '/_talks.php' as $year => $talks): ?>
+      <h3><?php echo $year . $talk_year_suffix ?></h3>
+      <ul>
+        <?php foreach ($talks as $talk):
+          $original_language = $talk['language'];
+          $original_locale = $original_language === 'ko' ? 'ko-Hang-KR' : $original_language;
+        ?>
+        <li><strong><?php echo htmlspecialchars($talk['titles'][$LANG]) ?></strong><?php
+          if ($original_language !== $talk_language):
+            echo $talk_paren_space;
+          ?><span class="talk-original-title"><?php echo $talk_open_paren ?><span
+              lang="<?php echo $original_language ?>"><?php
+              echo htmlspecialchars($talk['original_title'] ?? $talk['titles'][$original_locale]);
+            ?></span><?php echo $talk_close_paren ?></span>
+          <?php endif ?>
+          <span class="talk-details">
+            <?php echo htmlspecialchars($talk['event']) ?>
+            <?php if (isset($talk['date'])): ?>
+              · <time datetime="<?php echo $talk['date'] ?>"><?php
+                echo date_format(date_create_immutable($talk['date']), $talk_date_format);
+              ?></time>
+            <?php endif ?>
+            <?php if (isset($talk['keynote'])): ?>
+              · <?php echo $talk_labels['keynote'] ?>
+            <?php endif ?>
+            · <?php echo $talk_labels[$original_language] ?>
+          </span>
+          <span class="talk-links">
+            <?php foreach ($talk['links'] as $index => $link): ?>
+              <?php if ($index > 0): ?> · <?php endif ?>
+              <a href="<?php echo htmlspecialchars($link[1]) ?>"><?php
+                echo $talk_labels[$link[0]];
+                if (isset($link[2])) {
+                  echo $talk_paren_space . $talk_open_paren
+                    . $talk_labels[$link[2]] . $talk_close_paren;
+                }
+              ?></a>
+            <?php endforeach ?>
+          </span>
+        </li>
+        <?php endforeach ?>
+      </ul>
+      <?php endforeach ?>
+      <p><?php printf(
+        $talk_labels['archive'],
+        '<a href="https://speakerdeck.com/minhee">Speaker Deck</a>'
+      ) ?></p>
+    </section>
