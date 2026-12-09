@@ -17,6 +17,7 @@ return [
       'links' => [
         ['slides', 'https://hongminhee.codefloe.page/oseo-foss-for-all-conference-2026/'],
         ['pdf', 'https://files.speakerdeck.com/presentations/b75958d467674809b3252aef2549d01a/slides-export.pdf'],
+        ['video', 'https://www.youtube.com/watch?v=tcX9gpdMK8Y'],
         ['session', 'https://2026.fossforall.org/sessions/oseo-qgthps/'],
       ],
     ],
