@@ -34,6 +34,7 @@ return [
       'links' => [
         ['slides', 'https://hongminhee.codefloe.page/oseo-jsconf-jp-2026/'],
         ['pdf', 'https://files.speakerdeck.com/presentations/20754bdc4e394df9ad7c1c582150654b/slides-export.pdf'],
+        ['video', 'https://www.youtube.com/watch?v=MuuEDiUASdQ'],
         ['session', 'https://jsconf.jp/2026/ja/talks/hong-minhee'],
       ],
     ],
